@@ -36,3 +36,7 @@ async function executeRequest(req, res) {
         });
     }
 };
+
+module.exports = {
+    executeRequest
+};

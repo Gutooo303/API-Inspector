@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -6,6 +5,7 @@ const cors = require("cors");
 
 const historyRoutes = require("./src/routes/history.routes");
 const requestRoutes = require("./src/routes/request.routes");
+const historyService = require("./src/services/history.service");
 
 const app = express();
 
