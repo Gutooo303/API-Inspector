@@ -5,6 +5,7 @@ const express = require("express");
 const cors = require("cors");
 
 const historyRoutes = require("./src/routes/history.routes");
+const requestRoutes = require("./src/routes/request.routes");
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/history", historyRoutes);
+app.use("/api/request", requestRoutes);
 
 const PORT = process.env.PORT || 8080;
 
