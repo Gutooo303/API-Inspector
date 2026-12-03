@@ -9,7 +9,9 @@ const historyService = require("./src/services/history.service");
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: "https://apiinspector.vercel.app"
+}));
 app.use(express.json());
 
 app.get("/health", (req, res) => {
