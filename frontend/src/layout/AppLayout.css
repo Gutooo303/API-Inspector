@@ -19,15 +19,10 @@
   margin-bottom: 28px;
 }
 
-.app-brand-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background: var(--color-primary);
-  display: grid;
-  place-items: center;
-  box-shadow: var(--glow-primary);
-  color: #fff;
+.app-brand-logo {
+  flex: none;
+  color: var(--color-primary);
+  filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.55));
 }
 
 .app-nav {

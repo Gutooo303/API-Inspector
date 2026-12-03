@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Activity, ArrowRight, History, SlidersHorizontal, Zap } from 'lucide-react'
+import { ArrowRight, History, SlidersHorizontal, Zap } from 'lucide-react'
+import Brand from '../components/Brand.jsx'
 import './Landing.css'
 
 const recursos = [
@@ -24,12 +25,7 @@ export default function Landing() {
   return (
     <div className="landing">
       <header className="landing-header">
-        <div className="app-brand">
-          <span className="app-brand-icon">
-            <Activity size={16} aria-hidden="true" />
-          </span>
-          API Inspector
-        </div>
+        <Brand />
         <Link className="btn btn-secondary" to="/dashboard">
           Abrir dashboard
         </Link>

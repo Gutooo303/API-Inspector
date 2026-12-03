@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { Activity, Home, LayoutDashboard } from 'lucide-react'
+import { Home, LayoutDashboard } from 'lucide-react'
+import Brand from '../components/Brand.jsx'
 import './AppLayout.css'
 
 const links = [
@@ -11,12 +12,7 @@ export default function AppLayout() {
   return (
     <div className="app-layout">
       <aside className="app-sidebar">
-        <div className="app-brand">
-          <span className="app-brand-icon">
-            <Activity size={16} aria-hidden="true" />
-          </span>
-          API Inspector
-        </div>
+        <Brand />
         <nav className="app-nav" aria-label="Navegação principal">
           {links.map(({ to, label, icon: Icon, end }) => (
             <NavLink
