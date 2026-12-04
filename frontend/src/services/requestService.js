@@ -23,7 +23,7 @@ function mensagemDeErro(erro) {
     )
   }
   if (erro.code === 'ECONNABORTED') {
-    return 'Tempo esgotado: o backend não respondeu a tempo.'
+    return 'O servidor não respondeu a tempo. Se for a primeira chamada do dia, ele pode estar acordando — aguarde alguns segundos e tente novamente.'
   }
   return 'Não foi possível conectar ao backend. Verifique se ele está em execução.'
 }

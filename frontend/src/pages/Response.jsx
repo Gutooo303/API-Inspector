@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import ResponseViewer from '../components/ResponseViewer.jsx'
+import Toast from '../components/Toast.jsx'
+import { useToast } from '../hooks/useToast.js'
 
 export default function Response() {
   const location = useLocation()
   const navigate = useNavigate()
+  const { toast, mostrar, fechar } = useToast()
 
   // A resposta só existe em memória: vem da navegação e não é guardada em lugar nenhum.
   const [dados] = useState(() => location.state ?? null)
@@ -35,14 +38,16 @@ export default function Response() {
         )}
       </header>
 
-      <ResponseViewer resultado={resultado} />
+      <ResponseViewer resultado={resultado} onCopiar={mostrar} />
 
       <div className="page-actions">
-        <Link className="btn btn-secondary" to="/dashboard">
+        <Link className="btn btn-primary" to="/dashboard">
           <ArrowLeft size={16} aria-hidden="true" />
           Nova consulta
         </Link>
       </div>
+
+      <Toast {...toast} fechar={fechar} />
     </>
   )
 }

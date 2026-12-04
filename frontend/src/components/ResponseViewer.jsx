@@ -1,10 +1,31 @@
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, Copy } from 'lucide-react'
 import Card from './Card.jsx'
 import JsonViewer from './JsonViewer.jsx'
 import StatusBadge from './StatusBadge.jsx'
 import Table from './Table.jsx'
 
-export default function ResponseViewer({ resultado }) {
+function textoBody(body) {
+  if (body === null || body === undefined) return ''
+  if (typeof body === 'string') return body
+  return JSON.stringify(body, null, 2)
+}
+
+function textoHeaders(headers) {
+  return Object.entries(headers)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join('\n')
+}
+
+function BotaoCopiar({ onClick }) {
+  return (
+    <button className="btn btn-ghost btn-copy" onClick={onClick} title="Copiar">
+      <Copy size={14} aria-hidden="true" />
+      Copiar
+    </button>
+  )
+}
+
+export default function ResponseViewer({ resultado, onCopiar }) {
   if (!resultado.ok) {
     return (
       <div className="error-box" role="alert">
@@ -21,6 +42,19 @@ export default function ResponseViewer({ resultado }) {
     k,
     String(v),
   ])
+
+  async function copiarBody() {
+    const texto = textoBody(resultado.body)
+    if (!texto) return
+    await navigator.clipboard.writeText(texto)
+    onCopiar?.('Body copiado para a área de transferência')
+  }
+
+  async function copiarHeaders() {
+    if (!headers.length) return
+    await navigator.clipboard.writeText(textoHeaders(resultado.headers ?? {}))
+    onCopiar?.('Headers copiados para a área de transferência')
+  }
 
   return (
     <div className="response">
@@ -41,11 +75,11 @@ export default function ResponseViewer({ resultado }) {
         </div>
       </div>
 
-      <Card title="Body">
+      <Card title="Body" actions={resultado.body != null && <BotaoCopiar onClick={copiarBody} />}>
         <JsonViewer body={resultado.body} />
       </Card>
 
-      <Card title="Headers">
+      <Card title="Headers" actions={headers.length > 0 && <BotaoCopiar onClick={copiarHeaders} />}>
         <Table
           columns={['Header', 'Valor']}
           rows={headers}

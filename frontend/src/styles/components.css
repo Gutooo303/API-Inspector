@@ -414,9 +414,75 @@
   color: #fcd34d;
 }
 
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: var(--space-5);
+  right: var(--space-5);
+  min-width: 220px;
+  max-width: 340px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.5),
+    var(--glow-primary);
+  overflow: hidden;
+  z-index: 1000;
+}
+.toast-corpo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: 11px 10px 11px 14px;
+}
+.toast-mensagem {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+  padding-top: 1px;
+}
+.toast-fechar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.toast-fechar:hover {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+.toast-progresso {
+  height: 3px;
+  background: var(--color-primary);
+  transform-origin: left;
+  animation: toast-shrink var(--toast-dur, 2.5s) linear forwards;
+}
+
+/* ---------- Botão copiar (card header) ---------- */
+.btn-copy {
+  font-size: 12px;
+  padding: 4px 8px;
+  gap: 5px;
+  height: 28px;
+}
+
 @media (max-width: 900px) {
   .dashboard-grid {
     grid-template-columns: 1fr;
+  }
+  .toast {
+    right: var(--space-4);
+    left: var(--space-4);
+    min-width: 0;
+    max-width: none;
   }
 }
 @media (max-width: 560px) {

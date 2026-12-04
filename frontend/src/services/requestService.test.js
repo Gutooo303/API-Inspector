@@ -79,6 +79,6 @@ describe('executarRequisicao', () => {
 
   it('informa tempo esgotado', async () => {
     rejeita({ code: 'ECONNABORTED' })
-    expect((await executarRequisicao(payload)).error).toMatch(/Tempo esgotado/)
+    expect((await executarRequisicao(payload)).error).toMatch(/não respondeu a tempo/)
   })
 })
