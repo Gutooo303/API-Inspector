@@ -46,8 +46,8 @@ export default function Landing() {
         </section>
 
         <section className="features" aria-label="Recursos">
-          {recursos.map(({ icon: Icon, titulo, texto }) => (
-            <article className="card feature" key={titulo}>
+          {recursos.map(({ icon: Icon, titulo, texto }, i) => (
+            <article className="card feature" key={titulo} style={{ '--i': i }}>
               <span className="feature-icon">
                 <Icon size={18} aria-hidden="true" />
               </span>

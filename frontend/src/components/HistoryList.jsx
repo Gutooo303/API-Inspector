@@ -11,8 +11,8 @@ export default function HistoryList({ urls, onRerun, disabled }) {
 
   return (
     <ul className="history">
-      {urls.map((url) => (
-        <li className="history-item" key={url}>
+      {urls.map((url, i) => (
+        <li className="history-item" key={url} style={{ '--i': i }}>
           <span className="history-url mono" title={url}>
             {url}
           </span>

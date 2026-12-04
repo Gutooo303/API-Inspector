@@ -4,7 +4,8 @@ import axios from 'axios'
 // Em produção, defina VITE_API_URL com o endereço do backend.
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? '',
-  timeout: 30000,
+  // 60s: serviços gratuitos no Render "dormem" e podem demorar para acordar na primeira chamada.
+  timeout: 60000,
   headers: { 'Content-Type': 'application/json' },
 })
 

@@ -55,10 +55,16 @@ export default function RequestEditor({
           variant="primary"
           icon={carregando ? Loader2 : Play}
           disabled={carregando}
+          className={carregando ? 'is-loading' : ''}
         >
           {carregando ? 'Executando…' : 'Executar'}
         </Button>
       </div>
+      {carregando && (
+        <div className="progress" role="progressbar" aria-label="Executando requisição">
+          <span />
+        </div>
+      )}
       {erros.url && (
         <p className="hint hint-error" role="alert">
           {erros.url}
@@ -84,6 +90,7 @@ export default function RequestEditor({
       </div>
 
       <div
+        key={aba}
         className="tab-panel"
         role="tabpanel"
         id={`painel-${aba}`}

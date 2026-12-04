@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Home, LayoutDashboard } from 'lucide-react'
 import Brand from '../components/Brand.jsx'
 import './AppLayout.css'
@@ -9,6 +9,8 @@ const links = [
 ]
 
 export default function AppLayout() {
+  const { pathname } = useLocation()
+
   return (
     <div className="app-layout">
       <aside className="app-sidebar">
@@ -30,7 +32,9 @@ export default function AppLayout() {
         </nav>
       </aside>
       <main className="app-main">
-        <Outlet />
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
     </div>
   )
