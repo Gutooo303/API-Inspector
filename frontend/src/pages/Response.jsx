@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Braces, Link2 } from 'lucide-react'
 import ResponseViewer from '../components/ResponseViewer.jsx'
 import Toast from '../components/Toast.jsx'
 import { useToast } from '../hooks/useToast.js'
+import { copiarTexto } from '../utils/clipboard.js'
+import { textoResposta } from '../utils/responseText.js'
 
 export default function Response() {
   const location = useLocation()
@@ -27,15 +29,44 @@ export default function Response() {
 
   const { resultado, consulta } = dados
 
+  async function copiar(texto, mensagem) {
+    const ok = await copiarTexto(texto)
+    mostrar(ok ? mensagem : 'Não foi possível copiar')
+  }
+
   return (
     <>
-      <header className="page-head">
-        <h1>Resposta</h1>
-        {consulta && (
-          <p className="page-sub mono">
-            {consulta.method} {consulta.url}
-          </p>
-        )}
+      <header className="page-head page-head-row">
+        <div>
+          <h1>Resposta</h1>
+          {consulta && (
+            <p className="page-sub mono">
+              {consulta.method} {consulta.url}
+            </p>
+          )}
+        </div>
+        <div className="head-actions">
+          {consulta && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => copiar(consulta.url, 'URL copiada')}
+            >
+              <Link2 size={15} aria-hidden="true" />
+              Copiar URL
+            </button>
+          )}
+          {resultado.ok && (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => copiar(textoResposta(resultado), 'Resposta copiada')}
+            >
+              <Braces size={15} aria-hidden="true" />
+              Copiar resposta
+            </button>
+          )}
+        </div>
       </header>
 
       <ResponseViewer resultado={resultado} onCopiar={mostrar} />

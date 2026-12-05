@@ -1,11 +1,12 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Home, LayoutDashboard } from 'lucide-react'
+import { Home, Info, LayoutDashboard } from 'lucide-react'
 import Brand from '../components/Brand.jsx'
 import './AppLayout.css'
 
 const links = [
   { to: '/', label: 'Início', icon: Home, end: true },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/about-us', label: 'Sobre', icon: Info },
 ]
 
 export default function AppLayout() {

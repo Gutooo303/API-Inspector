@@ -13,6 +13,11 @@
 .landing-header .app-brand {
   margin-bottom: 0;
 }
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
 .landing-main {
   flex: 1;
   width: 100%;

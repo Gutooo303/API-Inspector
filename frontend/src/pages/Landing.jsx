@@ -26,9 +26,14 @@ export default function Landing() {
     <div className="landing">
       <header className="landing-header">
         <Brand />
-        <Link className="btn btn-secondary" to="/dashboard">
-          Abrir dashboard
-        </Link>
+        <div className="landing-nav">
+          <Link className="btn btn-ghost" to="/about-us">
+            Sobre
+          </Link>
+          <Link className="btn btn-secondary" to="/dashboard">
+            Abrir dashboard
+          </Link>
+        </div>
       </header>
 
       <main className="landing-main">

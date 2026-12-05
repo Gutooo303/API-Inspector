@@ -38,15 +38,9 @@ pre {
   font-family: var(--font-mono);
 }
 
-/* Respeita quem desativa animações no sistema */
+/* Movimento reduzido: as regras ficam em animations.css (só fades, sem deslocamento). */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
 }

@@ -1,6 +1,6 @@
-import { RefreshCw } from 'lucide-react'
+import { Copy, RefreshCw } from 'lucide-react'
 
-export default function HistoryList({ urls, onRerun, disabled }) {
+export default function HistoryList({ urls, onRerun, onCopy, disabled }) {
   if (urls.length === 0) {
     return (
       <p className="empty">
@@ -16,6 +16,17 @@ export default function HistoryList({ urls, onRerun, disabled }) {
           <span className="history-url mono" title={url}>
             {url}
           </span>
+          {onCopy && (
+            <button
+              type="button"
+              className="icon-btn icon-btn-static"
+              aria-label={`Copiar ${url}`}
+              title="Copiar URL"
+              onClick={() => onCopy(url)}
+            >
+              <Copy size={16} aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             className="icon-btn"

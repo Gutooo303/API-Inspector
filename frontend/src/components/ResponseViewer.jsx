@@ -3,18 +3,8 @@ import Card from './Card.jsx'
 import JsonViewer from './JsonViewer.jsx'
 import StatusBadge from './StatusBadge.jsx'
 import Table from './Table.jsx'
-
-function textoBody(body) {
-  if (body === null || body === undefined) return ''
-  if (typeof body === 'string') return body
-  return JSON.stringify(body, null, 2)
-}
-
-function textoHeaders(headers) {
-  return Object.entries(headers)
-    .map(([k, v]) => `${k}: ${v}`)
-    .join('\n')
-}
+import { copiarTexto } from '../utils/clipboard.js'
+import { textoBody, textoHeaders } from '../utils/responseText.js'
 
 function BotaoCopiar({ onClick }) {
   return (
@@ -43,17 +33,10 @@ export default function ResponseViewer({ resultado, onCopiar }) {
     String(v),
   ])
 
-  async function copiarBody() {
-    const texto = textoBody(resultado.body)
+  async function copiar(texto, mensagem) {
     if (!texto) return
-    await navigator.clipboard.writeText(texto)
-    onCopiar?.('Body copiado para a área de transferência')
-  }
-
-  async function copiarHeaders() {
-    if (!headers.length) return
-    await navigator.clipboard.writeText(textoHeaders(resultado.headers ?? {}))
-    onCopiar?.('Headers copiados para a área de transferência')
+    const ok = await copiarTexto(texto)
+    onCopiar?.(ok ? mensagem : 'Não foi possível copiar')
   }
 
   return (
@@ -75,11 +58,11 @@ export default function ResponseViewer({ resultado, onCopiar }) {
         </div>
       </div>
 
-      <Card title="Body" actions={resultado.body != null && <BotaoCopiar onClick={copiarBody} />}>
+      <Card title="Body" actions={resultado.body != null && <BotaoCopiar onClick={() => copiar(textoBody(resultado.body), 'Body copiado')} />}>
         <JsonViewer body={resultado.body} />
       </Card>
 
-      <Card title="Headers" actions={headers.length > 0 && <BotaoCopiar onClick={copiarHeaders} />}>
+      <Card title="Headers" actions={headers.length > 0 && <BotaoCopiar onClick={() => copiar(textoHeaders(resultado.headers), 'Headers copiados')} />}>
         <Table
           columns={['Header', 'Valor']}
           rows={headers}

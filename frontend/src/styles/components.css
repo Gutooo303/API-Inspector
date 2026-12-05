@@ -12,6 +12,18 @@
   margin-top: 2px;
   overflow-wrap: anywhere;
 }
+.page-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.head-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
 .page-actions {
   margin-top: var(--space-5);
 }

@@ -4,8 +4,10 @@ import { MemoryRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { CHAVE_HISTORICO } from './hooks/useRequestHistory.js'
 import { executarRequisicao } from './services/requestService.js'
+import { copiarTexto } from './utils/clipboard.js'
 
 vi.mock('./services/requestService.js', () => ({ executarRequisicao: vi.fn() }))
+vi.mock('./utils/clipboard.js', () => ({ copiarTexto: vi.fn().mockResolvedValue(true) }))
 
 function renderEm(rota, state) {
   return render(
@@ -23,6 +25,7 @@ const resultadoOk = {
 beforeEach(() => {
   window.localStorage.clear()
   vi.mocked(executarRequisicao).mockReset()
+  vi.mocked(copiarTexto).mockClear()
 })
 
 describe('Rotas', () => {
@@ -162,5 +165,78 @@ describe('Fluxo do dashboard', () => {
     await waitFor(() => expect(screen.getByRole('heading', { name: 'Resposta' })).toBeInTheDocument())
     expect(executarRequisicao.mock.calls[0][0].url).toBe('https://b.com')
     expect(JSON.parse(window.localStorage.getItem(CHAVE_HISTORICO))).toEqual(['https://b.com', 'https://a.com'])
+  })
+})
+
+describe('/about-us', () => {
+  it('mostra o resumo e o link do GitHub', () => {
+    renderEm('/about-us')
+    expect(screen.getByRole('heading', { name: /Sobre o API Inspector/ })).toBeInTheDocument()
+    const link = screen.getByRole('link', { name: /Gutooo303\/API-Inspector/ })
+    expect(link).toHaveAttribute('href', 'https://github.com/Gutooo303/API-Inspector')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
+  })
+
+  it('aparece no menu lateral', () => {
+    renderEm('/dashboard')
+    expect(screen.getByRole('link', { name: 'Sobre' })).toHaveAttribute('href', '/about-us')
+  })
+})
+
+describe('botões de copiar', () => {
+  const consulta = { method: 'GET', url: 'https://a.com/x' }
+
+  it('copia a URL consultada e mostra o toast', async () => {
+    const user = userEvent.setup()
+    renderEm('/response', { resultado: resultadoOk, consulta })
+    await user.click(screen.getByRole('button', { name: /Copiar URL/ }))
+    expect(copiarTexto).toHaveBeenCalledWith('https://a.com/x')
+    expect(await screen.findByRole('status')).toHaveTextContent('URL copiada')
+  })
+
+  it('copia a resposta completa em JSON', async () => {
+    const user = userEvent.setup()
+    renderEm('/response', { resultado: resultadoOk, consulta })
+    await user.click(screen.getByRole('button', { name: /Copiar resposta/ }))
+    const copiado = JSON.parse(vi.mocked(copiarTexto).mock.calls[0][0])
+    expect(copiado).toEqual({
+      status: 200,
+      durationMs: 42,
+      headers: { 'content-type': 'application/json' },
+      body: { nome: 'Maria' },
+    })
+  })
+
+  it('copia só o body pelo botão do card', async () => {
+    const user = userEvent.setup()
+    renderEm('/response', { resultado: resultadoOk, consulta })
+    await user.click(screen.getAllByRole('button', { name: /^Copiar$/ })[0])
+    expect(copiarTexto).toHaveBeenCalledWith('{\n  "nome": "Maria"\n}')
+  })
+
+  it('o toast fecha pelo X', async () => {
+    const user = userEvent.setup()
+    renderEm('/response', { resultado: resultadoOk, consulta })
+    await user.click(screen.getByRole('button', { name: /Copiar URL/ }))
+    await user.click(await screen.findByRole('button', { name: /Fechar notificação/ }))
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument())
+  })
+
+  it('não oferece "Copiar resposta" quando a consulta falhou', () => {
+    renderEm('/response', {
+      resultado: { ok: false, status: null, headers: {}, body: null, durationMs: null, error: 'Falhou' },
+      consulta,
+    })
+    expect(screen.queryByRole('button', { name: /Copiar resposta/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Copiar URL/ })).toBeInTheDocument()
+  })
+
+  it('copia a URL do histórico no dashboard', async () => {
+    window.localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(['https://h.com/1']))
+    const user = userEvent.setup()
+    renderEm('/dashboard')
+    await user.click(screen.getByRole('button', { name: 'Copiar https://h.com/1' }))
+    expect(copiarTexto).toHaveBeenCalledWith('https://h.com/1')
   })
 })
